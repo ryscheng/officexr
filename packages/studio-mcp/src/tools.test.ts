@@ -33,7 +33,11 @@ import type { StudioDocuments } from './studio-documents.ts';
 
 class InMemoryCatalogStorage implements CatalogStorage {
   saved = 0;
-  constructor(private catalog: WorldObjectKindCatalogV1 | null = null) {}
+  private catalog: WorldObjectKindCatalogV1 | null;
+
+  constructor(catalog: WorldObjectKindCatalogV1 | null = null) {
+    this.catalog = catalog;
+  }
   async load() {
     return this.catalog;
   }

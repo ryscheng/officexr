@@ -2,7 +2,7 @@ import connect from 'connect';
 import type { RealtimeServer } from '@officexr/realtime-server/server';
 import { createStudioStorage, studioCatalogCharacters, studioMapExists, studioMapLoader, studioPlacementFootprint } from '@officexr/world/vite-plugin-storage';
 import type { Store } from 'express-session';
-import { apiMiddleware, type CreateOffice, type ResolveIdentity, type OfficeCharacters, type OfficeDeskClaims, OfficePlacedProps, type QueryOffices, type UpdateOffice } from './api';
+import { apiMiddleware, type CreateOffice, type ResolveIdentity, type OfficeCharacters, type OfficeDeskClaims, type OfficePlacedProps, type QueryOffices, type UpdateOffice } from './api';
 import { bearerIdentity, createAuth, parseAuthConfig, sessionIdentity, type AuthConfig, type GoogleStrategyFactory, type IsLoginAllowed } from './auth';
 import { createCors } from './cors';
 import { PreviewTokens } from './previewToken';

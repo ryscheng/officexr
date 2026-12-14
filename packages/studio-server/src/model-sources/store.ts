@@ -75,10 +75,13 @@ export class GcsModelSourceStore implements ModelSourceStore {
    * @param bucket used for reads, stat and list (ambient credentials).
    * @param signingBucket the same bucket through a client that signs as the signer account.
    */
-  constructor(
-    private readonly bucket: Pick<Bucket, 'file' | 'getFiles'>,
-    private readonly signingBucket: Pick<Bucket, 'file'>,
-  ) {}
+  private readonly bucket: Pick<Bucket, 'file' | 'getFiles'>;
+  private readonly signingBucket: Pick<Bucket, 'file'>;
+
+  constructor(bucket: Pick<Bucket, 'file' | 'getFiles'>, signingBucket: Pick<Bucket, 'file'>) {
+    this.bucket = bucket;
+    this.signingBucket = signingBucket;
+  }
 
   async signUpload(key: string, { sha256, sizeBytes }: { sha256: string; sizeBytes: number }) {
     assertKey(key);

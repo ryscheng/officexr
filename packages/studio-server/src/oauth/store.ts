@@ -56,7 +56,11 @@ const copyGrant = <T extends Grant>(grant: T): T => ({ ...grant, scopes: [...gra
 
 // ponytail: expired and consumed codes and tokens are never purged; add a periodic delete once the tables grow.
 export class PgOAuthStore implements OAuthStore {
-  constructor(private readonly pool: pg.Pool) {}
+  private readonly pool: pg.Pool;
+
+  constructor(pool: pg.Pool) {
+    this.pool = pool;
+  }
 
   async getClient(clientId: string) {
     const { rows } = await this.pool.query<{ metadata: OAuthClientInformationFull }>(
@@ -142,7 +146,11 @@ export class InMemoryOAuthStore implements OAuthStore {
   private readonly codes = new Map<string, { grant: CodeGrant; consumed: boolean }>();
   private readonly tokens = new Map<string, { token: StoredToken; revoked: boolean }>();
 
-  constructor(private readonly now = () => new Date()) {}
+  private readonly now: () => Date;
+
+  constructor(now = () => new Date()) {
+    this.now = now;
+  }
 
   async getClient(clientId: string) {
     const entry = this.clients.get(clientId);

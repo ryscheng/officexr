@@ -19,8 +19,11 @@ import { computeVoiceZones } from './voice-zones.ts';
 export type { BakedLayoutPlacement };
 
 export class MapNotFoundError extends Error {
-  constructor(readonly mapName: string) {
+  readonly mapName: string;
+
+  constructor(mapName: string) {
     super(`map "${mapName}" not found`);
+    this.mapName = mapName;
     this.name = 'MapNotFoundError';
   }
 }

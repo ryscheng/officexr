@@ -143,12 +143,14 @@ export class Room {
 
   /** `takeServerSeq` hands out the server-wide seq for events the server
    * itself originates (actor {@link SERVER_SELF_ID}). */
-  constructor(
-    readonly officeId: string,
-    private readonly takeServerSeq: () => number,
-    worldConstants: WorldConstants,
-    readonly blocks: BlockIndex = new BlockIndex(),
-  ) {
+  readonly officeId: string;
+  private readonly takeServerSeq: () => number;
+  readonly blocks: BlockIndex;
+
+  constructor(officeId: string, takeServerSeq: () => number, worldConstants: WorldConstants, blocks: BlockIndex = new BlockIndex()) {
+    this.officeId = officeId;
+    this.takeServerSeq = takeServerSeq;
+    this.blocks = blocks;
     this.store = createStore({ selfId: SERVER_SELF_ID, officeId });
     this.bus = createBus();
     this.actions = createActions(this.store, this.bus);
@@ -1223,14 +1225,18 @@ export class WsClient {
   private readonly channel: InMemoryChannel;
   private offBroadcast: (() => void) | null = null;
   private offPresence: (() => void) | null = null;
+  readonly helloSeq: number;
+  private readonly canSee: (other: PlayerId) => boolean;
 
   constructor(
     userId: PlayerId,
     ws: WebSocket,
     channel: InMemoryChannel,
-    readonly helloSeq: number,
-    private readonly canSee: (other: PlayerId) => boolean = () => true,
+    helloSeq: number,
+    canSee: (other: PlayerId) => boolean = () => true,
   ) {
+    this.helloSeq = helloSeq;
+    this.canSee = canSee;
     this.userId = userId;
     this.ws = ws;
     this.channel = channel;

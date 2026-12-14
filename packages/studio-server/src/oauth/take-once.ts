@@ -2,10 +2,13 @@
 export class TakeOnce<V> {
   private readonly entries = new Map<string, { value: V; expires: number }>();
 
-  constructor(
-    private readonly ttlMs: number,
-    private readonly now: () => Date,
-  ) {}
+  private readonly ttlMs: number;
+  private readonly now: () => Date;
+
+  constructor(ttlMs: number, now: () => Date) {
+    this.ttlMs = ttlMs;
+    this.now = now;
+  }
 
   put(key: string, value: V) {
     const now = this.now().getTime();

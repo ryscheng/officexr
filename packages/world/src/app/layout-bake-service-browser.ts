@@ -35,8 +35,11 @@ export interface BrowserBakeOptions {
 
 /** WebIO whose reads (the model and its `.bin` / texture resources) go through an injected fetch. */
 class FetchWebIO extends WebIO {
-  constructor(private readonly fetchFn: typeof fetch) {
+  private readonly fetchFn: typeof fetch;
+
+  constructor(fetchFn: typeof fetch) {
     super();
+    this.fetchFn = fetchFn;
   }
 
   protected override readURI(uri: string, type: 'view'): Promise<Uint8Array<ArrayBuffer>>;

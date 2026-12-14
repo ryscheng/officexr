@@ -18,11 +18,11 @@ export interface GoogleCalendarConfig {
 }
 
 export class GoogleCalendarError extends Error {
-  constructor(
-    readonly code: 'invalid_grant' | 'scope_missing' | 'no_refresh_token' | 'failed',
-    message: string,
-  ) {
+  readonly code: 'invalid_grant' | 'scope_missing' | 'no_refresh_token' | 'failed';
+
+  constructor(code: GoogleCalendarError['code'], message: string) {
     super(message);
+    this.code = code;
   }
 }
 
