@@ -324,7 +324,9 @@ export type Authority = 'local' | 'host' | 'server';
 
 export type ProtocolEntry = {
   v: number;
-  schema: z.ZodTypeAny;
+  // zod 3's `ZodTypeAny` (output `any`); zod 4's `ZodTypeAny` outputs `unknown`.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  schema: z.ZodType<any>;
   authority: Authority;
   /** `'room'` goes to every other peer; `'target'` only to the event's `targetId`. */
   route: 'room' | 'target';

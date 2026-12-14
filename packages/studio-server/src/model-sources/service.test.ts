@@ -12,7 +12,11 @@ import { ModelSourcesService } from './service.ts';
 import { gridDoc, gridGlb, InMemoryModelSourceStore, sha } from './test-fixtures.ts';
 
 class MemoryCatalog implements CatalogStorage {
-  constructor(public doc: WorldObjectKindCatalogV1 | null = null) {}
+  doc: WorldObjectKindCatalogV1 | null;
+
+  constructor(doc: WorldObjectKindCatalogV1 | null = null) {
+    this.doc = doc;
+  }
   async load() {
     return this.doc;
   }

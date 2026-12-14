@@ -173,6 +173,24 @@ In production the backend is one process, `pnpm --filter @officexr/server start`
   locally running realtime CLI or `pnpm bots:start`, so set `ADMIN_PORT` to run both.
 - It refuses to boot without valid Google sign-in config.
 
+Both backends run their TypeScript sources on plain Node (>= 22.18; Node's built-in type
+stripping, plus the extension-resolving hook in `packages/server/ts-hooks.mjs`), so a
+production image needs neither tsx/esbuild nor pnpm at runtime. After the full install,
+bake and builds, swap the dev tree for the backends' production dependencies:
+
+```bash
+rm -rf node_modules packages/*/node_modules
+pnpm install --prod --frozen-lockfile --offline \
+  --filter @officexr/server... --filter @officexr/studio-server...
+# and run them without pnpm:
+(cd packages/server && node --import ./ts-hooks.mjs src/main.ts)
+(cd packages/studio-server && node --import @officexr/server/ts-hooks src/main.ts)
+```
+
+That install leaves out every devDependency (vite, esbuild, vitest, the `supabase` CLI, …)
+and the web/studio front-end packages, and keeps the build outputs the backends serve
+(`packages/studio/dist`, `packages/studio/public/models`, `packages/world/baked-layouts`).
+
 The studio backend is a separate process, `pnpm --filter @officexr/studio-server start`
 (after `pnpm --filter @officexr/studio build`):
 

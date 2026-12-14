@@ -33,11 +33,13 @@ export function verifySlackSignature({ signingSecret, timestamp, signature, body
 }
 
 export class SlackApiError extends Error {
-  constructor(
-    readonly method: string,
-    readonly slackError: string,
-  ) {
+  readonly method: string;
+  readonly slackError: string;
+
+  constructor(method: string, slackError: string) {
     super(`Slack ${method} failed: ${slackError}`);
+    this.method = method;
+    this.slackError = slackError;
   }
 }
 

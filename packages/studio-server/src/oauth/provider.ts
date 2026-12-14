@@ -26,16 +26,20 @@ export class AdminOAuthProvider implements OAuthServerProvider {
   readonly clientsStore: OAuthRegisteredClientsStore;
   // ponytail: pending consents live in memory, so a restart drops them and the server must run as one replica.
   private readonly consents: TakeOnce<PendingConsent>;
+  private readonly store: OAuthStore;
+  private readonly isAdmin: IsAllowed;
+  /** The web backend's `/auth/google` URL. */
+  private readonly signInUrl: URL;
+  /** The only RFC 8707 `resource` tokens are issued for. */
+  private readonly resource: URL;
+  private readonly now: () => Date;
 
-  constructor(
-    private readonly store: OAuthStore,
-    private readonly isAdmin: IsAllowed,
-    /** The web backend's `/auth/google` URL. */
-    private readonly signInUrl: URL,
-    /** The only RFC 8707 `resource` tokens are issued for. */
-    private readonly resource: URL,
-    private readonly now = () => new Date(),
-  ) {
+  constructor(store: OAuthStore, isAdmin: IsAllowed, signInUrl: URL, resource: URL, now = () => new Date()) {
+    this.store = store;
+    this.isAdmin = isAdmin;
+    this.signInUrl = signInUrl;
+    this.resource = resource;
+    this.now = now;
     this.clientsStore = {
       getClient: async (clientId) => (await store.getClient(clientId)) ?? undefined,
       registerClient: async (client) => {

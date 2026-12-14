@@ -114,8 +114,10 @@ function withKind(
 
 export class ModelSourcesService implements ModelSources {
   private readonly bundledPacks: () => Promise<Set<string>>;
+  private readonly deps: ModelSourcesServiceDeps;
 
-  constructor(private readonly deps: ModelSourcesServiceDeps) {
+  constructor(deps: ModelSourcesServiceDeps) {
+    this.deps = deps;
     this.bundledPacks = deps.bundledPacks ?? (() => bundledModelPacks());
   }
 
