@@ -190,6 +190,9 @@ pnpm install --prod --frozen-lockfile --offline \
 That install leaves out every devDependency (vite, esbuild, vitest, the `supabase` CLI, …)
 and the web/studio front-end packages, and keeps the build outputs the backends serve
 (`packages/studio/dist`, `packages/studio/public/models`, `packages/world/baked-layouts`).
+It does not cover `pnpm db:migrate` (the `supabase` CLI, a devDependency of `@officexr/web`)
+or `pnpm --filter @officexr/world bots:start` (still runs on tsx); run those from an image or
+stage that has the full install.
 
 The studio backend is a separate process, `pnpm --filter @officexr/studio-server start`
 (after `pnpm --filter @officexr/studio build`):
